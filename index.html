@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajit Kumar Singh — Graphic Designer &amp; Video Editor | 3D Portfolio</title>
+  
+  <meta name="description" content="Official portfolio of Ajit Kumar Singh — Graphic Designer &amp; Video Editor with 6 months internship experience at Entrepreneurs Woods. High-impact posters, banners, branding, thumbnails, and dynamic video edits." />
+  <meta name="keywords" content="Ajit Kumar Singh, Graphic Designer, Video Editor, Portfolio, Photoshop, Premiere Pro, After Effects, Canva, Thumbnails, Posters, 3D Portfolio" />
+  <meta name="author" content="Ajit Kumar Singh" />
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ajit Kumar Singh — Graphic Designer &amp; Video Editor | 3D Portfolio" />
+  <meta property="og:description" content="Explore award-winning graphic design, brand identities, posters, banners, YouTube thumbnails, and video edits crafted by Ajit Kumar Singh." />
+  <meta property="og:image" content="assets/portrait.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ajit Kumar Singh — Graphic Designer &amp; Video Editor" />
+  <meta name="twitter:description" content="Explore graphic design projects, brand identities, thumbnails, and cinematic video edits." />
+  <meta name="twitter:image" content="assets/portrait.png" />
+
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Portfolio Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       3D WEBGL CANVAS & VISUAL ATMOSPHERE
+       ========================================================================= -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Cursor Elements (Desktop) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       PRELOADER (0→100% Counter)
+       ========================================================================= -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio experience">
+    <div class="preloader-content">
+      <div class="preloader-monogram">AS</div>
+      <h2 class="preloader-name">Ajit Kumar Singh</h2>
+      <p class="preloader-role">Graphic Designer &amp; Video Editor</p>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+      <div class="preloader-percent" id="preloader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       STICKY GLASS NAVIGATION
+       ========================================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-brand" aria-label="Ajit Kumar Singh Portfolio Home">
+        <div class="brand-monogram">AS</div>
+        <div class="brand-text">
+          <span class="brand-name">Ajit Kumar Singh</span>
+          <span class="brand-tag">Creative Studio</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#work" class="nav-link">Design Work</a>
+        <a href="#videos" class="nav-link">Video Editing</a>
+        <a href="#skills" class="nav-link">Skills &amp; 3D Orbit</a>
+        <a href="#timeline" class="nav-link">Experience</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <a href="#contact" class="nav-cta-btn">
+        <span>Hire Me</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button type="button" class="mobile-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-menu">
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-menu-drawer" id="mobile-nav-menu">
+      <ul class="mobile-menu-list">
+        <li><a href="#work" class="mobile-link">Design Work</a></li>
+        <li><a href="#videos" class="mobile-link">Video Editing</a></li>
+        <li><a href="#skills" class="mobile-link">Skills &amp; 3D Orbit</a></li>
+        <li><a href="#timeline" class="mobile-link">Experience &amp; Education</a></li>
+        <li><a href="#about" class="mobile-link">About Me</a></li>
+        <li><a href="#contact" class="mobile-link">Contact &amp; Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- =======================================================================
+         HERO SECTION
+         ======================================================================= -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Hero Text Column -->
+          <div class="hero-text-col reveal-on-scroll">
+            <div class="hero-badge-available">
+              <span class="status-dot-pulse"></span>
+              <span>Available for Creative Projects &amp; Full-Time Roles</span>
+            </div>
+
+            <p class="hero-greeting">Hello, I’m</p>
+            <h1 class="hero-headline">
+              AJIT <span class="hero-surname-outline">SINGH</span>
+            </h1>
+
+            <div class="hero-role-wrapper">
+              <span>I am a</span>
+              <span id="hero-typing-role" class="role-typing-target"></span>
+              <span class="typing-cursor">|</span>
+            </div>
+
+            <p class="hero-summary">
+              Graphic Designer and Video Editor with 6 months of internship experience at Entrepreneurs Woods. 
+              I design high-converting posters, digital banners, social media creatives, YouTube thumbnails, 
+              and rhythmically edited videos backed by strong typography, color theory, and visual hierarchy.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#work" class="btn-primary">
+                <span>Explore Design Work</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+
+              <a href="#videos" class="btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                <span>Watch Video Edits</span>
+              </a>
+
+              <a href="#contact" class="btn-ghost">
+                <span>Get in Touch →</span>
+              </a>
+            </div>
+
+            <div class="hero-scroll-hint">
+              <div class="scroll-line-indicator"></div>
+              <span>Scroll to explore 3D world</span>
+            </div>
+          </div>
+
+          <!-- Hero 3D Interactive Portrait Column -->
+          <div class="hero-portrait-col reveal-on-scroll">
+            <div class="hero-portrait-card" id="hero-portrait-card">
+              <div class="portrait-card-inner">
+                <div class="portrait-glow-aura"></div>
+                <div class="portrait-img-wrap">
+                  <img
+                    src="assets/portrait.png"
+                    alt="Ajit Kumar Singh — Graphic Designer &amp; Video Editor"
+                    class="portrait-img"
+                    width="420"
+                    height="500"
+                  />
+                </div>
+                <div class="portrait-badge-corner">
+                  <span class="portrait-chip">★ 6 Months Studio Exp.</span>
+                  <span class="portrait-chip amber">✦ MAAC Certified</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         ABOUT & STATS SECTION
+         ======================================================================= -->
+    <section class="about-section" id="about">
+      <div class="container">
+        
+        <div class="section-header reveal-on-scroll">
+          <div class="section-badge">Background &amp; Profile</div>
+          <h2 class="section-title">Visual Storyteller with <span class="title-highlight-cyan">Design Precision</span></h2>
+          <p class="section-subtitle">Blending brand aesthetics, commercial marketing sense, and cinematic pacing.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Main About Card -->
+          <div class="about-card-main reveal-on-scroll">
+            <h3 class="about-lead">
+              “Good design isn’t just decorative — it commands attention, communicates value, and drives immediate action.”
+            </h3>
+            <p class="about-paragraph">
+              Based in Deoria, Uttar Pradesh, India, I specialize in crafting versatile visual identities across 
+              social campaigns, print advertising, packaging mockups, and dynamic video edits. During my 6-month 
+              graphic design internship at Entrepreneurs Woods (Bhopal), I delivered dozens of multi-platform creatives, 
+              meeting aggressive deadlines while enforcing strict brand guidelines.
+            </p>
+
+            <div class="contact-quick-pill-list">
+              <div class="contact-pill-item">
+                <span class="pill-icon">📍</span>
+                <span>Deoria, Uttar Pradesh, India</span>
+              </div>
+              <div class="contact-pill-item">
+                <span class="pill-icon">✉️</span>
+                <span>ajit38323@gmail.com</span>
+              </div>
+              <div class="contact-pill-item">
+                <span class="pill-icon">📞</span>
+                <span>+91-7379234283</span>
+              </div>
+              <div class="contact-pill-item">
+                <span class="pill-icon">💬</span>
+                <span>WhatsApp: +91 73792 34283</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-column reveal-on-scroll">
+            <div class="stat-card">
+              <div class="stat-val">6 Mo</div>
+              <div class="stat-label">Studio Internship</div>
+              <div class="stat-desc">Entrepreneurs Woods (Bhopal)</div>
+            </div>
+
+            <div class="stat-card amber">
+              <div class="stat-val">10</div>
+              <div class="stat-label">Work Categories</div>
+              <div class="stat-desc">Branding, Posters, Print &amp; UI</div>
+            </div>
+
+            <div class="stat-card amber">
+              <div class="stat-val">20+</div>
+              <div class="stat-label">Videos &amp; Reels</div>
+              <div class="stat-desc">Shorts, Motion &amp; Long-Form</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-val">70+</div>
+              <div class="stat-label">Creative Works</div>
+              <div class="stat-desc">Posters, Ads, Marks &amp; 3D</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SKILLS & 3D ORBIT SECTION
+         ======================================================================= -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        
+        <div class="section-header reveal-on-scroll">
+          <div class="section-badge amber">Core Competencies</div>
+          <h2 class="section-title">Interactive <span class="title-highlight-amber">3D Skill Orbit</span></h2>
+          <p class="section-subtitle">Drag to rotate the orbital ring or hover to pause. Grouped proficiencies detailed below.</p>
+        </div>
+
+        <!-- 3D Orbiting Ring of Chips around Glowing Sphere -->
+        <div id="skills-3d-stage" class="skills-3d-stage reveal-on-scroll" aria-label="Interactive 3D Skill Sphere and Orbit"></div>
+
+        <!-- Grouped Skill Cards -->
+        <div class="skills-grouped-grid reveal-on-scroll">
+          
+          <!-- Design & Branding -->
+          <article class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="cat-icon-box">🎨</div>
+              <h3 class="cat-title">Graphic &amp; Brand Design</h3>
+            </div>
+            <ul class="skill-tags-list">
+              <li class="skill-pill">Graphic Design &amp; Branding</li>
+              <li class="skill-pill">Social Media Graphics</li>
+              <li class="skill-pill">Poster &amp; Banner Creatives</li>
+              <li class="skill-pill">YouTube Thumbnails</li>
+              <li class="skill-pill">Typography &amp; Color Theory</li>
+              <li class="skill-pill">Layout &amp; Visual Hierarchy</li>
+              <li class="skill-pill">UI/UX Fundamentals</li>
+            </ul>
+          </article>
+
+          <!-- Video Editing -->
+          <article class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="cat-icon-box amber">🎬</div>
+              <h3 class="cat-title">Video Editing &amp; Motion</h3>
+            </div>
+            <ul class="skill-tags-list">
+              <li class="skill-pill">Video Editing</li>
+              <li class="skill-pill">Short-Form Video &amp; Reels</li>
+              <li class="skill-pill">Motion Graphics &amp; Animation</li>
+              <li class="skill-pill">Visual Storytelling</li>
+              <li class="skill-pill">Audio Sync &amp; Beat Matching</li>
+              <li class="skill-pill">Color Grading &amp; Pacing</li>
+            </ul>
+          </article>
+
+          <!-- Software & Creative Suite -->
+          <article class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="cat-icon-box">⚡</div>
+              <h3 class="cat-title">Software &amp; AI Tools</h3>
+            </div>
+            <ul class="skill-tags-list">
+              <li class="skill-pill">Adobe Photoshop</li>
+              <li class="skill-pill">Adobe Illustrator</li>
+              <li class="skill-pill">Adobe Premiere Pro</li>
+              <li class="skill-pill">Adobe After Effects</li>
+              <li class="skill-pill">Adobe InDesign</li>
+              <li class="skill-pill">Figma &amp; Adobe XD</li>
+              <li class="skill-pill">Canva Pro</li>
+              <li class="skill-pill">CapCut</li>
+              <li class="skill-pill">ChatGPT &amp; Claude</li>
+            </ul>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         EXPERIENCE & EDUCATION TIMELINE
+         ======================================================================= -->
+    <section class="timeline-section" id="timeline">
+      <div class="container">
+        
+        <div class="section-header reveal-on-scroll">
+          <div class="section-badge">Career &amp; Qualifications</div>
+          <h2 class="section-title">Experience &amp; <span class="title-highlight-cyan">Education</span></h2>
+          <p class="section-subtitle">Real-world studio internship and formal credentials in graphic, web &amp; animation design.</p>
+        </div>
+
+        <div class="timeline-container reveal-on-scroll">
+          <div class="timeline-track-line" aria-hidden="true"></div>
+
+          <!-- 1. Graphic Design Intern -->
+          <div class="timeline-item">
+            <div class="timeline-node">
+              <div class="timeline-node-inner"></div>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-header-row">
+                <h3 class="timeline-role-title">Graphic Design Intern</h3>
+                <span class="timeline-badge-pill">Internship Experience</span>
+              </div>
+              <div class="timeline-org">Entrepreneurs Woods — Bhopal, India</div>
+              <div class="timeline-period">13 Apr 2026 – 13 Sep 2026 (6 Months)</div>
+              <p class="timeline-description">
+                Designed posters, banners, ad creatives, brand consistency, digital marketing creatives, and consistently met team deadlines in a fast-paced agency workflow.
+              </p>
+              <ul class="timeline-highlights">
+                <li>Produced high-converting promotional banners, posters, and digital ads.</li>
+                <li>Preserved cross-platform brand aesthetic consistency across multiple client accounts.</li>
+                <li>Worked directly with creative directors and delivered high-fidelity assets on tight deadlines.</li>
+              </ul>
+              <button type="button" class="btn-certificate" id="btn-view-certificate" data-cert-path="assets/certificate.jpg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>View Certificate</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Maya Academy of Advanced Creativity -->
+          <div class="timeline-item">
+            <div class="timeline-node amber">
+              <div class="timeline-node-inner"></div>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-header-row">
+                <h3 class="timeline-role-title">Diploma in Graphics, Web Designing &amp; 2D Animation</h3>
+                <span class="timeline-badge-pill amber">Specialized Diploma</span>
+              </div>
+              <div class="timeline-org">Maya Academy of Advanced Creativity (MAAC) — Gorakhpur, India</div>
+              <div class="timeline-period">2025 – 2026</div>
+              <p class="timeline-description">
+                Comprehensive training in industry-standard graphic design principles, raster and vector graphics, web layout composition, color psychology, and 2D character animation.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. ADCA -->
+          <div class="timeline-item">
+            <div class="timeline-node">
+              <div class="timeline-node-inner"></div>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-header-row">
+                <h3 class="timeline-role-title">Advance Diploma in Computer Applications (ADCA)</h3>
+                <span class="timeline-badge-pill">Technical Program</span>
+              </div>
+              <div class="timeline-org">R. Cloud Software — Deoria, India</div>
+              <div class="timeline-period">2023 – 2024</div>
+              <p class="timeline-description">
+                Rigorous coursework spanning software applications, desktop publishing, system workflows, document formatting, and core digital toolsets.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4. Intermediate Science -->
+          <div class="timeline-item">
+            <div class="timeline-node amber">
+              <div class="timeline-node-inner"></div>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-header-row">
+                <h3 class="timeline-role-title">Intermediate Science (UP Board)</h3>
+                <span class="timeline-badge-pill amber">Secondary Education</span>
+              </div>
+              <div class="timeline-org">Baba Raghav Das Krishak Inter College — Deoria, India</div>
+              <div class="timeline-period">2021 – 2022</div>
+              <p class="timeline-description">
+                Completed intermediate education in Science and Mathematics, developing a strong analytical foundation, structured problem-solving, and disciplined work habits.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         DESIGN WORK GALLERY SECTION
+         ======================================================================= -->
+    <section class="work-section" id="work">
+      <div class="container">
+        
+        <div class="section-header reveal-on-scroll">
+          <div class="section-badge">Selected Portfolio</div>
+          <h2 class="section-title">Design <span class="title-highlight-cyan">Excellence</span></h2>
+          <p class="section-subtitle">Filter through 10 design disciplines. Hover for interactive 3D tilt and click for full-screen inspection.</p>
+        </div>
+
+        <!-- Filter Tab Buttons (Dynamically Populated) -->
+        <div id="gallery-filter-buttons" class="gallery-filters reveal-on-scroll"></div>
+
+        <!-- Gallery Grid (Dynamically Populated with 3D Tilt Tiles) -->
+        <div id="gallery-grid" class="gallery-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIDEO EDITING SECTION (LIGHTWEIGHT FACADE)
+         ======================================================================= -->
+    <section class="video-section" id="videos">
+      <div class="container">
+        
+        <div class="section-header reveal-on-scroll">
+          <div class="section-badge amber">Motion &amp; Video</div>
+          <h2 class="section-title">Video <span class="title-highlight-amber">Editing Showcase</span></h2>
+          <p class="section-subtitle">High-speed lightweight facades with zero initial iframe overhead. Click any video to launch instant playback.</p>
+        </div>
+
+        <!-- Video Format Tabs -->
+        <div class="video-tabs reveal-on-scroll">
+          <button type="button" class="video-tab-btn active" data-tab="long">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            <span>Long-Form Edits (16:9)</span>
+          </button>
+          
+          <button type="button" class="video-tab-btn" data-tab="shorts">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            <span>Short-Form Video &amp; Reels (9:16)</span>
+          </button>
+        </div>
+
+        <!-- 16:9 Long-Form Videos Tab Content -->
+        <div id="tab-content-long" class="tab-content-panel">
+          <div id="long-videos-grid" class="video-grid-long reveal-on-scroll"></div>
+        </div>
+
+        <!-- 9:16 Shorts Tab Content -->
+        <div id="tab-content-shorts" class="tab-content-panel tab-hidden">
+          <div id="shorts-videos-grid" class="video-grid-shorts reveal-on-scroll"></div>
+        </div>
+
+        <!-- My Edits: Local Video Showcase -->
+        <div id="local-videos-block" class="local-videos-block reveal-on-scroll">
+          <div class="local-videos-header">
+            <div class="section-badge amber">Original Video Cuts</div>
+            <h3 class="local-videos-title">My Edits</h3>
+            <p class="local-videos-subtitle">Personal video projects and local high-bitrate edits.</p>
+          </div>
+          <div id="local-videos-grid" class="video-grid-local"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CONTACT & CTA SECTION
+         ======================================================================= -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-box reveal-on-scroll">
+          <div class="contact-layout">
+            
+            <!-- Left Contact Info -->
+            <div class="contact-info-col">
+              <div class="section-badge amber">Get in Touch</div>
+              <h2 class="contact-heading">
+                Have a project in mind? Let’s create something <span class="title-highlight-cyan">extraordinary</span> together.
+              </h2>
+              <p class="contact-sub">
+                Whether you need high-CTR YouTube thumbnails, branding collateral, promotional posters, or snappy video editing, I’m ready to collaborate. Reach out directly or send a message below.
+              </p>
+
+              <!-- Action Pills (Email, WhatsApp, Call, Resume) -->
+              <div class="contact-action-pills">
+                <a href="mailto:ajit38323@gmail.com" class="contact-action-btn email">
+                  <div class="btn-icon-circle">✉️</div>
+                  <div class="btn-text-wrap">
+                    <span class="btn-sub">Email Me</span>
+                    <span class="btn-main">ajit38323@gmail.com</span>
+                  </div>
+                </a>
+
+                <a href="https://wa.me/917379234283" target="_blank" rel="noopener noreferrer" class="contact-action-btn whatsapp">
+                  <div class="btn-icon-circle">💬</div>
+                  <div class="btn-text-wrap">
+                    <span class="btn-sub">WhatsApp</span>
+                    <span class="btn-main">+91-7379234283</span>
+                  </div>
+                </a>
+
+                <a href="tel:+917379234283" class="contact-action-btn call">
+                  <div class="btn-icon-circle">📞</div>
+                  <div class="btn-text-wrap">
+                    <span class="btn-sub">Call Direct</span>
+                    <span class="btn-main">+91-7379234283</span>
+                  </div>
+                </a>
+
+                <a href="assets/resume.pdf" target="_blank" download="Ajit_Kumar_Singh_Resume.pdf" class="contact-action-btn resume-download">
+                  <div class="btn-icon-circle">📄</div>
+                  <div class="btn-text-wrap">
+                    <span class="btn-sub">Download PDF</span>
+                    <span class="btn-main">ATS Resume</span>
+                  </div>
+                </a>
+              </div>
+
+              <!-- Social Links (Hidden if empty in config) -->
+              <div class="contact-social-row">
+                <a href="#" class="social-circle-link" data-social-key="instagram" aria-label="Instagram Profile" target="_blank" rel="noopener noreferrer">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+
+                <a href="#" class="social-circle-link" data-social-key="behance" aria-label="Behance Portfolio" target="_blank" rel="noopener noreferrer">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7.8 12.8c1.3 0 2.2-.6 2.2-1.8 0-1-.7-1.6-1.8-1.6H4.6v3.4h3.2zm.3 4.8c1.5 0 2.6-.7 2.6-2.1 0-1.2-.8-1.9-2.2-1.9H4.6v4h3.5zm7.3-3.6c.1-1.3.9-2.1 2.2-2.1 1.2 0 2 .8 2.1 2.1h-4.3zm4.5 1.5c-.2 2.3-2 3.5-4.4 3.5-2.8 0-4.8-1.9-4.8-4.8s2-4.9 4.8-4.9c2.9 0 4.7 2 4.7 4.9v.8h-7.1c.1 1.6 1.1 2.5 2.5 2.5 1.1 0 1.9-.5 2.1-1.5l2.2-.5zM14.6 7.8h5.2v1.3h-5.2V7.8zM2.2 6.8h5.9c3 0 4.8 1.4 4.8 3.5 0 1.4-.7 2.5-1.9 3 1.5.5 2.3 1.8 2.3 3.4 0 2.6-2.1 4.2-5.3 4.2H2.2V6.8z"/>
+                  </svg>
+                </a>
+
+                <a href="#" class="social-circle-link" data-social-key="linkedin" aria-label="LinkedIn Profile" target="_blank" rel="noopener noreferrer">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+
+                <a href="#" class="social-circle-link" data-social-key="youtube" aria-label="YouTube Channel" target="_blank" rel="noopener noreferrer">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12c0 2 .2 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.3-1.9.5-3.8.5-5.8 0-2-.2-3.9-.5-5.8zM9.5 15.5V8.5l6.3 3.5-6.3 3.5z"/>
+                  </svg>
+                </a>
+
+                <a href="#" class="social-circle-link" data-social-key="github" aria-label="GitHub Profile" target="_blank" rel="noopener noreferrer">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Mailto Form -->
+            <div class="contact-form-wrap">
+              <form id="contact-form" novalidate>
+                <div class="form-group">
+                  <label for="contact-name" class="form-label">Your Name</label>
+                  <input type="text" id="contact-name" class="form-input" placeholder="e.g. Rahul Sharma" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-email" class="form-label">Your Email</label>
+                  <input type="email" id="contact-email" class="form-input" placeholder="e.g. rahul@example.com" />
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-category" class="form-label">Project Type</label>
+                  <select id="contact-category" class="form-select">
+                    <option value="Social Media Graphics">Social Media Graphics</option>
+                    <option value="Poster & Banner Design">Poster &amp; Banner Design</option>
+                    <option value="YouTube Thumbnails">YouTube Thumbnails</option>
+                    <option value="Video Editing / Reels">Video Editing / Reels</option>
+                    <option value="Brand Identity & Logo">Brand Identity &amp; Logo</option>
+                    <option value="Full-Time Hiring">Full-Time Hiring Inquiry</option>
+                    <option value="Other Creative Work">Other Creative Work</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-message" class="form-label">Message Details</label>
+                  <textarea id="contact-message" class="form-textarea" placeholder="Tell me about your project, timeline, and vision..." rows="4" required></textarea>
+                </div>
+
+                <button type="submit" class="form-submit-btn">
+                  <span>Send Message via Email</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-copy">
+        &copy; 2026 <span class="footer-highlight">Ajit Kumar Singh</span>. All rights reserved. 
+        Designed with precision &amp; 3D WebGL.
+      </div>
+      <div class="footer-nav">
+        <a href="#hero">Home</a>
+        <a href="#work">Work</a>
+        <a href="#videos">Videos</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top-btn" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <!-- Contact Feedback Toast Notification -->
+  <div class="contact-toast" id="contact-toast" role="alert" aria-live="assertive"></div>
+
+  <!-- =========================================================================
+       FULLSCREEN LIGHTBOX MODAL (HTML5 <dialog>)
+       ========================================================================= -->
+  <dialog id="lightbox-dialog" class="lightbox-dialog" aria-label="Work Lightbox Preview" aria-modal="true">
+    <div class="lightbox-wrap">
+      
+      <!-- Top Bar -->
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta">
+          <span class="lightbox-badge">Category</span>
+          <h3 class="lightbox-title">Item Title</h3>
+          <span class="lightbox-counter">1 of 1</span>
+        </div>
+        <button type="button" class="lightbox-close" aria-label="Close Lightbox (Esc)">✕</button>
+      </div>
+
+      <!-- Stage with Image -->
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav-btn lightbox-prev" aria-label="Previous image (Left Arrow)">❮</button>
+        <img src="" alt="" class="lightbox-img" />
+        <button type="button" class="lightbox-nav-btn lightbox-next" aria-label="Next image (Right Arrow)">❯</button>
+      </div>
+
+      <!-- Footer Hints -->
+      <div class="lightbox-footer-hints">
+        <span>Use <kbd>←</kbd> <kbd>→</kbd> arrows or swipe to navigate • Press <kbd>Esc</kbd> to exit</span>
+      </div>
+
+    </div>
+  </dialog>
+
+  <!-- =========================================================================
+       ACCESSIBLE VIDEO MODAL (HTML5 <dialog>)
+       ========================================================================= -->
+  <dialog id="video-dialog" class="video-modal-dialog" aria-label="YouTube Video Player" aria-modal="true">
+    <div class="video-modal-wrap">
+      <div class="video-modal-topbar">
+        <div class="video-modal-meta">
+          <span class="badge-pill cyan-badge" id="video-modal-type">Video Player</span>
+          <h3 class="video-modal-title" id="video-modal-title">Video Title</h3>
+        </div>
+        <button type="button" class="video-modal-close" aria-label="Close Video Player (Esc)">✕</button>
+      </div>
+
+      <!-- Container where iframe is dynamically mounted/unmounted on demand -->
+      <div id="video-iframe-container" class="video-player-container ratio-16-9"></div>
+
+      <!-- Action Footer with External Watch Button & Protocol Note -->
+      <div class="video-modal-actions" id="video-modal-actions">
+        <a id="video-watch-external-btn" href="#" target="_blank" rel="noopener" class="btn-watch-youtube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12c0 2 .2 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.3-1.9.5-3.8.5-5.8 0-2-.2-3.9-.5-5.8zM9.5 15.5V8.5l6.3 3.5-6.3 3.5z"/>
+          </svg>
+          <span>Watch on YouTube ↗</span>
+        </a>
+        <p id="video-file-protocol-note" class="video-file-protocol-note" style="display: none;">
+          Videos may not play when the page is opened as a file. Use a local server or the live site, or click Watch on YouTube.
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================================
+       SCRIPTS (Offline local Three.js + CDN fallback, Config, 3D Scenes, App)
+       ========================================================================= -->
+  <!-- Three.js: offline bundle first, CDN fallback -->
+  <script src="assets/three.min.js"></script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"><\/script>');
+    }
+  </script>
+
+  <!-- Central Portfolio Configuration -->
+  <script src="js/config.js"></script>
+
+  <!-- 3D WebGL Background Scene -->
+  <script src="js/scene3d.js"></script>
+
+  <!-- Interactive 3D Skills Orbit -->
+  <script src="js/skills3d.js"></script>
+
+  <!-- Gallery & Lightbox -->
+  <script src="js/gallery.js"></script>
+
+  <!-- Video Facade & Modal -->
+  <script src="js/video.js"></script>
+
+  <!-- Main App Interactions -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

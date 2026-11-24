@@ -1,0 +1,20 @@
+{
+  "name": "ajit-kumar-singh-portfolio",
+  "version": "1.0.0",
+  "description": "3D Personal Portfolio Website for Ajit Kumar Singh — Graphic Designer & Video Editor",
+  "scripts": {
+    "start": "npx serve -l 3000 .",
+    "dev": "npx serve -l 3000 .",
+    "preview": "npx serve -l 3000 ."
+  },
+  "keywords": [
+    "portfolio",
+    "threejs",
+    "graphic-designer",
+    "video-editor",
+    "webgl",
+    "creative-studio"
+  ],
+  "author": "Ajit Kumar Singh",
+  "license": "MIT"
+}
