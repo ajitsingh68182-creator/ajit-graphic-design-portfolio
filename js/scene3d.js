@@ -1,7 +1,7 @@
 /**
  * 3D WebGL Background Scene
  * Floating glass and wireframe geometric shapes, particle field,
- * dynamic dual-colored lighting (cyan #4DE1FF and amber #FFB547),
+ * Creative Studio lighting (#A3FF12 accent & #F5F3EF highlight over #0B0B0D),
  * camera glide on scroll, mouse parallax, and graceful CSS gradient fallback.
  */
 
@@ -43,22 +43,22 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x070a14, 0.035);
+    scene.fog = new THREE.FogExp2(0x0b0b0d, 0.035);
 
     const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.z = 9;
 
     // Ambient light
-    const ambientLight = new THREE.AmbientLight(0x6677aa, 0.85);
+    const ambientLight = new THREE.AmbientLight(0x888891, 0.85);
     scene.add(ambientLight);
 
-    // Cyan accent light
-    const cyanLight = new THREE.PointLight(0x4de1ff, 3.2, 65);
+    // Lime accent light
+    const cyanLight = new THREE.PointLight(0xa3ff12, 2.2, 65);
     cyanLight.position.set(5, 5, 8);
     scene.add(cyanLight);
 
-    // Amber secondary accent light
-    const amberLight = new THREE.PointLight(0xffb547, 2.2, 65);
+    // Warm studio highlight light
+    const amberLight = new THREE.PointLight(0xf5f3ef, 1.8, 65);
     amberLight.position.set(-6, -8, 6);
     scene.add(amberLight);
 
@@ -68,26 +68,26 @@
 
     // Materials
     const glassMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x4de1ff,
-      roughness: 0.12,
+      color: 0xa3ff12,
+      roughness: 0.18,
       metalness: 0.25,
       transparent: true,
-      opacity: 0.38,
+      opacity: 0.22,
       flatShading: true
     });
 
     const wireCyanMaterial = new THREE.MeshBasicMaterial({
-      color: 0x4de1ff,
+      color: 0xa3ff12,
       wireframe: true,
       transparent: true,
-      opacity: 0.35
+      opacity: 0.25
     });
 
     const wireAmberMaterial = new THREE.MeshBasicMaterial({
-      color: 0xffb547,
+      color: 0x92929b,
       wireframe: true,
       transparent: true,
-      opacity: 0.4
+      opacity: 0.3
     });
 
     // Geometries: Icosahedron, Torus Knot, Octahedron, Torus
@@ -142,10 +142,10 @@
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
 
     const particleMaterial = new THREE.PointsMaterial({
-      color: 0x9fe9ff,
-      size: 0.045,
+      color: 0xf5f3ef,
+      size: 0.04,
       transparent: true,
-      opacity: 0.72
+      opacity: 0.48
     });
 
     const particles = new THREE.Points(particleGeometry, particleMaterial);
@@ -155,27 +155,27 @@
     const hero = new THREE.Group();
     const shell = new THREE.Mesh(
       new THREE.IcosahedronGeometry(1.7, 1),
-      new THREE.MeshBasicMaterial({ color: 0x4de1ff, wireframe: true, transparent: true, opacity: 0.45 })
+      new THREE.MeshBasicMaterial({ color: 0xa3ff12, wireframe: true, transparent: true, opacity: 0.34 })
     );
     const core = new THREE.Mesh(
       new THREE.SphereGeometry(0.9, 32, 32),
       new THREE.MeshPhysicalMaterial({
-        color: 0xffb547,
-        emissive: 0xffb547,
-        emissiveIntensity: 0.6,
-        roughness: 0.2,
+        color: 0x17171b,
+        emissive: 0xa3ff12,
+        emissiveIntensity: 0.24,
+        roughness: 0.25,
         transparent: true,
-        opacity: 0.55
+        opacity: 0.65
       })
     );
     hero.add(shell, core);
 
-    const ringCols = [0x4de1ff, 0xffb547, 0xffffff];
+    const ringCols = [0xa3ff12, 0xf5f3ef, 0x92929b];
     const rings = [];
     ringCols.forEach((c, i) => {
       const r = new THREE.Mesh(
         new THREE.TorusGeometry(2.3 + i * 0.35, 0.018, 8, 120),
-        new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.6 - i * 0.15 })
+        new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.45 - i * 0.12 })
       );
       r.rotation.set(Math.PI / 2 + i * 0.5, i * 0.7, 0);
       hero.add(r);
@@ -279,10 +279,10 @@
       const scrollFade = Math.max(0, 1 - smoothedProgress * 2.8);
       hero.visible = scrollFade > 0;
       if (hero.visible) {
-        shell.material.opacity = 0.45 * scrollFade;
-        core.material.opacity = 0.55 * scrollFade;
+        shell.material.opacity = 0.34 * scrollFade;
+        core.material.opacity = 0.65 * scrollFade;
         rings.forEach((r, i) => {
-          r.material.opacity = (0.6 - i * 0.15) * scrollFade;
+          r.material.opacity = (0.45 - i * 0.12) * scrollFade;
         });
       }
 

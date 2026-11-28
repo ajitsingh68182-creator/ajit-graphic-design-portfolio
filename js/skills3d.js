@@ -19,11 +19,11 @@
     { label: "After Effects", icon: "Ae", color: "#CF96FD" },
     { label: "InDesign", icon: "Id", color: "#FF3366" },
     { label: "Figma", icon: "Fg", color: "#F24E1E" },
-    { label: "CapCut", icon: "Cc", color: "#4DE1FF" },
+    { label: "CapCut", icon: "Cc", color: "#A3FF12" },
     { label: "Canva", icon: "Ca", color: "#00C4CC" },
-    { label: "Branding", icon: "★", color: "#FFB547" },
-    { label: "Motion", icon: "▶", color: "#4DE1FF" },
-    { label: "Typography", icon: "T", color: "#FFB547" },
+    { label: "Branding", icon: "★", color: "#F5F3EF" },
+    { label: "Motion", icon: "▶", color: "#A3FF12" },
+    { label: "Typography", icon: "T", color: "#F5F3EF" },
     { label: "Thumbnails", icon: "YT", color: "#FF0000" }
   ];
 

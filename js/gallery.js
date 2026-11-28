@@ -263,8 +263,8 @@
       inner.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(8px) scale3d(1.02, 1.02, 1.02)`;
 
       if (glare) {
-        glare.style.opacity = '0.35';
-        glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(77, 225, 255, 0.4) 0%, rgba(255, 181, 71, 0.15) 45%, transparent 70%)`;
+        glare.style.opacity = '0.25';
+        glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(163, 255, 18, 0.2) 0%, rgba(245, 243, 239, 0.06) 45%, transparent 70%)`;
       }
     });
 

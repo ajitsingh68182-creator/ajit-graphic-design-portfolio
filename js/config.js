@@ -74,11 +74,11 @@ const PORTFOLIO_CONFIG = {
       { label: "After Effects", icon: "Ae", color: "#CF96FD" },
       { label: "InDesign", icon: "Id", color: "#FF3366" },
       { label: "Figma", icon: "Fg", color: "#F24E1E" },
-      { label: "CapCut", icon: "Cc", color: "#4DE1FF" },
+      { label: "CapCut", icon: "Cc", color: "#A3FF12" },
       { label: "Canva", icon: "Ca", color: "#00C4CC" },
-      { label: "Branding", icon: "★", color: "#FFB547" },
-      { label: "Motion", icon: "▶", color: "#4DE1FF" },
-      { label: "Typography", icon: "T", color: "#FFB547" },
+      { label: "Branding", icon: "★", color: "#F5F3EF" },
+      { label: "Motion", icon: "▶", color: "#A3FF12" },
+      { label: "Typography", icon: "T", color: "#F5F3EF" },
       { label: "Thumbnails", icon: "YT", color: "#FF0000" }
     ]
   },
@@ -202,7 +202,7 @@ const PORTFOLIO_CONFIG = {
     }
   ],
 
-  // Video Editing Projects (Lightweight facade, loaded on-demand via YouTube)
+  // Video Editing Projects (YouTube & Google Drive auto-previewing showcase)
   videos: {
     long: [
       { id: "L6EvZxMFHTI", title: "Commercial Video Edit & Visual Story", category: "Commercial" },
@@ -229,10 +229,39 @@ const PORTFOLIO_CONFIG = {
       { id: "E1q4vqVfmsU", title: "Reel 13 • Creative Graphic Edit" },
       { id: "g_AGVVKoRSU", title: "Reel 14 • Cinematic Short Reel" }
     ],
-    local: [
-      { title: "Edit 1", src: "assets/videos/video1.mp4" },
-      { title: "Edit 2", src: "assets/videos/video2.mp4" },
-      { title: "Edit 3", src: "assets/videos/video3.mp4" }
+    driveFolderUrl: "https://drive.google.com/drive/folders/1uAcaWqKLD_ML-Ci6AHCXnm7TQAH7z8uk?usp=drive_link",
+    driveEdits: [
+      {
+        id: "1CdXn9b0dis45YwXtHOwaZ28izI9rIl04",
+        title: "Internship Motion & Reel Edit",
+        fileName: "intern.mp4",
+        category: "9:16 Reel",
+        v: 1,
+        previewVideoUrl: "",
+        embedUrl: "https://drive.google.com/file/d/1CdXn9b0dis45YwXtHOwaZ28izI9rIl04/preview",
+        thumbnailUrl: "https://lh3.googleusercontent.com/d/1CdXn9b0dis45YwXtHOwaZ28izI9rIl04=w800",
+        viewUrl: "https://drive.google.com/file/d/1CdXn9b0dis45YwXtHOwaZ28izI9rIl04/view?usp=drive_link"
+      },
+      {
+        id: "1zbT_iGF6xGm86TZCjs-Uwe8rh0QlLC7p",
+        title: "The Lion King — 4K Cinematic Edit",
+        fileName: "The LIon KIng.mp4",
+        category: "4K Edit",
+        previewVideoUrl: "",
+        embedUrl: "https://drive.google.com/file/d/1zbT_iGF6xGm86TZCjs-Uwe8rh0QlLC7p/preview",
+        thumbnailUrl: "https://lh3.googleusercontent.com/d/1zbT_iGF6xGm86TZCjs-Uwe8rh0QlLC7p=w800",
+        viewUrl: "https://drive.google.com/file/d/1zbT_iGF6xGm86TZCjs-Uwe8rh0QlLC7p/view?usp=drive_link"
+      },
+      {
+        id: "1QZQzTu8IMU66wKJ9um0LHJKO5hJCi3rh",
+        title: "Creative Visual Montage",
+        fileName: "VN20251121_191606.mp4",
+        category: "Visual Edit",
+        previewVideoUrl: "",
+        embedUrl: "https://drive.google.com/file/d/1QZQzTu8IMU66wKJ9um0LHJKO5hJCi3rh/preview",
+        thumbnailUrl: "https://lh3.googleusercontent.com/d/1QZQzTu8IMU66wKJ9um0LHJKO5hJCi3rh=w800",
+        viewUrl: "https://drive.google.com/file/d/1QZQzTu8IMU66wKJ9um0LHJKO5hJCi3rh/view?usp=drive_link"
+      }
     ]
   },
 

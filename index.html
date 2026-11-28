@@ -470,7 +470,7 @@
     </section>
 
     <!-- =======================================================================
-         VIDEO EDITING SECTION (LIGHTWEIGHT FACADE)
+         VIDEO EDITING SECTION (AUTO-LOOPING PREVIEWS + FULL MODAL PLAYER)
          ======================================================================= -->
     <section class="video-section" id="videos">
       <div class="container">
@@ -478,7 +478,7 @@
         <div class="section-header reveal-on-scroll">
           <div class="section-badge amber">Motion &amp; Video</div>
           <h2 class="section-title">Video <span class="title-highlight-amber">Editing Showcase</span></h2>
-          <p class="section-subtitle">High-speed lightweight facades with zero initial iframe overhead. Click any video to launch instant playback.</p>
+          <p class="section-subtitle">Silent auto-looping previews play as you scroll. Click any video to watch the full cut with controls &amp; sound.</p>
         </div>
 
         <!-- Video Format Tabs -->
@@ -510,12 +510,12 @@
           <div id="shorts-videos-grid" class="video-grid-shorts reveal-on-scroll"></div>
         </div>
 
-        <!-- My Edits: Local Video Showcase -->
+        <!-- My Edits: Featured Video Showcase (Google Drive) -->
         <div id="local-videos-block" class="local-videos-block reveal-on-scroll">
           <div class="local-videos-header">
             <div class="section-badge amber">Original Video Cuts</div>
             <h3 class="local-videos-title">My Edits</h3>
-            <p class="local-videos-subtitle">Personal video projects and local high-bitrate edits.</p>
+            <p class="local-videos-subtitle">Featured video edits streamed from Google Drive — auto-previewing on scroll, click for full playback.</p>
           </div>
           <div id="local-videos-grid" class="video-grid-local"></div>
         </div>
@@ -744,7 +744,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12c0 2 .2 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.3-1.9.5-3.8.5-5.8 0-2-.2-3.9-.5-5.8zM9.5 15.5V8.5l6.3 3.5-6.3 3.5z"/>
           </svg>
-          <span>Watch on YouTube ↗</span>
+          <span id="video-watch-external-label">Watch on YouTube ↗</span>
         </a>
         <p id="video-file-protocol-note" class="video-file-protocol-note" style="display: none;">
           Videos may not play when the page is opened as a file. Use a local server or the live site, or click Watch on YouTube.
