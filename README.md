@@ -24,7 +24,7 @@ Ajit graphic design portfolio/
 └── assets/
     ├── portrait.png             # Transparent sticker portrait illustration
     ├── certificate.jpg          # Authentic internship certificate of completion
-    ├── resume.pdf               # ATS Resume
+    ├── Ajit_Kumar_Singh_Resume_with_Portfolio.pdf # Resume & Portfolio PDF
     ├── three.min.js             # Local offline Three.js r160 bundle
     └── work/                    # Organized design galleries (10 categories)
         ├── social-media/        # 01.jpg .. 08.jpg

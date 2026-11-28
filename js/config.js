@@ -32,7 +32,7 @@ const PORTFOLIO_CONFIG = {
   assets: {
     portrait: "assets/portrait.png",
     certificate: "assets/certificate.jpg",
-    resume: "assets/resume.pdf",
+    resume: "assets/Ajit_Kumar_Singh_Resume_with_Portfolio.pdf",
     workBasePath: "assets/work"
   },
 

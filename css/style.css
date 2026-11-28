@@ -2349,14 +2349,20 @@ ul, ol {
   color: var(--accent-cyan);
 }
 
+.contact-action-btn.resume-view,
 .contact-action-btn.resume-download {
   border-color: rgba(163, 255, 18, 0.35);
   color: var(--accent-cyan);
 }
 
+.contact-action-btn.resume-view:hover,
 .contact-action-btn.resume-download:hover {
   background: rgba(163, 255, 18, 0.08);
   border-color: var(--accent-cyan);
+}
+
+.contact-action-btn.resume-full-width {
+  grid-column: 1 / -1;
 }
 
 .btn-icon-circle {
@@ -2375,6 +2381,7 @@ ul, ol {
   color: var(--accent-cyan);
 }
 
+.resume-view .btn-icon-circle,
 .resume-download .btn-icon-circle {
   background: rgba(163, 255, 18, 0.12);
   color: var(--accent-cyan);
