@@ -12,6 +12,7 @@
   const longGrid = document.getElementById('long-videos-grid');
   const shortsGrid = document.getElementById('shorts-videos-grid');
   const driveBlock = document.getElementById('local-videos-block');
+  const driveFilters = document.getElementById('drive-video-filters');
   const driveGrid = document.getElementById('local-videos-grid');
 
   const videoDialog = document.getElementById('video-dialog');
@@ -28,6 +29,9 @@
   const longVideos = window.PORTFOLIO_CONFIG.videos.long || [];
   const shortsVideos = window.PORTFOLIO_CONFIG.videos.shorts || [];
   const driveVideos = window.PORTFOLIO_CONFIG.videos.driveEdits || [];
+  const driveCategories = window.PORTFOLIO_CONFIG.videos.driveCategories || [
+    { id: 'all', label: 'All Drive Videos' }
+  ];
 
   const isHttp = location.protocol.startsWith('http');
   const originParam = isHttp ? '&origin=' + encodeURIComponent(location.origin) : '';
@@ -406,88 +410,150 @@
     });
   }
 
-  // 3. Render Google Drive Videos ("My Edits" Block)
+  // 3. Render Google Drive Videos ("My Edits & AI Video Ads" Block)
+  let activeDriveFilter = 'all';
+
+  function renderDriveCards(filterGroup) {
+    if (!driveGrid) return;
+
+    // Clean up any existing observers/controllers for Drive cards before re-rendering
+    driveGrid.querySelectorAll('.drive-video-card').forEach((oldCard) => {
+      const ctrl = previewControllers.get(oldCard);
+      if (ctrl) ctrl.pause();
+      if (previewObserver) previewObserver.unobserve(oldCard);
+      previewControllers.delete(oldCard);
+      visibleCards.delete(oldCard);
+    });
+
+    const filtered = filterGroup === 'all'
+      ? driveVideos
+      : driveVideos.filter((v) => v.group === filterGroup);
+
+    driveGrid.innerHTML = '';
+
+    filtered.forEach((vid, index) => {
+      const isVertical = vid.v === 1;
+      const card = document.createElement('article');
+      card.className = 'video-card long-card drive-video-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Play ${vid.title}`);
+
+      card.innerHTML = `
+        <div class="video-thumbnail-wrap aspect-16-9 ${isVertical ? 'has-vertical' : ''}">
+          <img
+            src="${vid.thumbnailUrl || `assets/video-thumbs/${vid.id}.jpg`}"
+            alt="${vid.title} - Video Edit by Ajit Kumar Singh"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            class="video-thumb-img ${isVertical ? 'vertical-preview' : ''}"
+          />
+          <div class="video-overlay-gradient"></div>
+
+          <div class="play-button-facade" aria-hidden="true">
+            <div class="play-ripple"></div>
+            <div class="play-icon-triangle">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </div>
+          </div>
+
+          <div class="video-badge-top">
+            <span class="badge-pill cyan-badge">${vid.category || (isVertical ? '9:16 Reel' : 'Video Edit')}</span>
+            <span class="badge-time">${isVertical ? '9:16' : 'HD'}</span>
+          </div>
+        </div>
+
+        <div class="video-meta">
+          <h4 class="video-title">${vid.title}</h4>
+          <p class="video-subtitle">${vid.fileName || 'Featured Edit'} • #${String(index + 1).padStart(2, '0')}</p>
+        </div>
+      `;
+
+      const wrap = card.querySelector('.video-thumbnail-wrap');
+      const thumbImg = card.querySelector('.video-thumb-img');
+
+      if (thumbImg) {
+        let triedFallback = false;
+        thumbImg.addEventListener('error', () => {
+          if (!triedFallback && vid.fallbackThumbnailUrl && thumbImg.src !== vid.fallbackThumbnailUrl) {
+            triedFallback = true;
+            thumbImg.src = vid.fallbackThumbnailUrl;
+          } else {
+            thumbImg.style.display = 'none';
+          }
+        });
+      }
+
+      // Only mount HTML5 <video> preview when a direct CORS-enabled CDN/Cloudinary URL is provided
+      if (vid.previewVideoUrl) {
+        const thumbVideo = document.createElement('video');
+        thumbVideo.muted = true;
+        thumbVideo.playsInline = true;
+        thumbVideo.loop = true;
+        thumbVideo.autoplay = true;
+        thumbVideo.preload = 'none';
+        thumbVideo.crossOrigin = 'anonymous';
+        thumbVideo.setAttribute('aria-hidden', 'true');
+        thumbVideo.className = `video-thumb-video ${isVertical ? 'vertical-preview' : ''}`;
+        wrap.insertBefore(thumbVideo, wrap.querySelector('.video-overlay-gradient'));
+        registerDrivePreview(card, wrap, thumbVideo, vid.previewVideoUrl);
+      }
+
+      card.addEventListener('click', () => openDriveVideoModal(vid));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDriveVideoModal(vid);
+        }
+      });
+
+      driveGrid.appendChild(card);
+    });
+  }
+
+  function renderDriveFilterButtons() {
+    if (!driveFilters) return;
+    driveFilters.innerHTML = '';
+
+    driveCategories.forEach((cat) => {
+      const count = cat.id === 'all'
+        ? driveVideos.length
+        : driveVideos.filter((v) => v.group === cat.id).length;
+
+      if (cat.id !== 'all' && count === 0) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `video-tab-btn drive-filter-btn ${cat.id === activeDriveFilter ? 'active' : ''}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(cat.id === activeDriveFilter));
+      btn.dataset.group = cat.id;
+      btn.innerHTML = `<span>${cat.label} (${count})</span>`;
+
+      btn.addEventListener('click', () => {
+        if (activeDriveFilter === cat.id) return;
+        activeDriveFilter = cat.id;
+        driveFilters.querySelectorAll('.drive-filter-btn').forEach((b) => {
+          const isActive = b.dataset.group === activeDriveFilter;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-selected', String(isActive));
+        });
+        renderDriveCards(activeDriveFilter);
+      });
+
+      driveFilters.appendChild(btn);
+    });
+  }
+
   if (driveBlock && driveGrid) {
     if (!driveVideos || driveVideos.length === 0) {
       driveBlock.style.display = 'none';
     } else {
       driveBlock.style.display = 'block';
-      driveGrid.innerHTML = '';
-
-      driveVideos.forEach((vid, index) => {
-        const isVertical = vid.v === 1;
-        const card = document.createElement('article');
-        card.className = 'video-card long-card drive-video-card';
-        card.tabIndex = 0;
-        card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', `Play ${vid.title}`);
-
-        card.innerHTML = `
-          <div class="video-thumbnail-wrap aspect-16-9">
-            <img
-              src="${vid.thumbnailUrl}"
-              alt="${vid.title} - Video Edit by Ajit Kumar Singh"
-              loading="lazy"
-              decoding="async"
-              class="video-thumb-img ${isVertical ? 'vertical-preview' : ''}"
-            />
-            <div class="video-overlay-gradient"></div>
-
-            <div class="play-button-facade" aria-hidden="true">
-              <div class="play-ripple"></div>
-              <div class="play-icon-triangle">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-              </div>
-            </div>
-
-            <div class="video-badge-top">
-              <span class="badge-pill cyan-badge">${vid.category || (isVertical ? '9:16 Reel' : 'Video Edit')}</span>
-              <span class="badge-time">${isVertical ? '9:16' : 'HD'}</span>
-            </div>
-          </div>
-
-          <div class="video-meta">
-            <h4 class="video-title">${vid.title}</h4>
-            <p class="video-subtitle">${vid.fileName || 'Featured Edit'} • #${String(index + 1).padStart(2, '0')}</p>
-          </div>
-        `;
-
-        const wrap = card.querySelector('.video-thumbnail-wrap');
-        const thumbImg = card.querySelector('.video-thumb-img');
-
-        if (thumbImg) {
-          thumbImg.addEventListener('error', () => {
-            thumbImg.style.display = 'none';
-          });
-        }
-
-        // Only mount HTML5 <video> preview when a direct CORS-enabled CDN/Cloudinary URL is provided
-        if (vid.previewVideoUrl) {
-          const thumbVideo = document.createElement('video');
-          thumbVideo.muted = true;
-          thumbVideo.playsInline = true;
-          thumbVideo.loop = true;
-          thumbVideo.autoplay = true;
-          thumbVideo.preload = 'none';
-          thumbVideo.crossOrigin = 'anonymous';
-          thumbVideo.setAttribute('aria-hidden', 'true');
-          thumbVideo.className = `video-thumb-video ${isVertical ? 'vertical-preview' : ''}`;
-          wrap.insertBefore(thumbVideo, wrap.querySelector('.video-overlay-gradient'));
-          registerDrivePreview(card, wrap, thumbVideo, vid.previewVideoUrl);
-        }
-
-        card.addEventListener('click', () => openDriveVideoModal(vid));
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openDriveVideoModal(vid);
-          }
-        });
-
-        driveGrid.appendChild(card);
-      });
+      renderDriveFilterButtons();
+      renderDriveCards(activeDriveFilter);
     }
   }
 
@@ -531,6 +597,8 @@
       watchBtn.href = ratio === '9-16'
         ? `https://www.youtube.com/shorts/${videoId}`
         : `https://www.youtube.com/watch?v=${videoId}`;
+      const iconSvg = watchBtn.querySelector('svg');
+      if (iconSvg) iconSvg.style.display = '';
     }
     if (watchBtnLabel) watchBtnLabel.textContent = 'Watch on YouTube ↗';
 
@@ -599,6 +667,8 @@
     if (watchBtn) {
       watchBtn.style.display = 'inline-flex';
       watchBtn.href = vid.viewUrl;
+      const iconSvg = watchBtn.querySelector('svg');
+      if (iconSvg) iconSvg.style.display = 'none';
     }
     if (watchBtnLabel) watchBtnLabel.textContent = 'Open in Google Drive ↗';
     if (fileNote) fileNote.style.display = 'none';

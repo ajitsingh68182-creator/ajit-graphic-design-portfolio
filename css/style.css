@@ -2231,7 +2231,15 @@ ul, ol {
 
 .local-videos-header {
   text-align: center;
-  margin-bottom: 2.8rem;
+  margin-bottom: 1.75rem;
+}
+
+.drive-video-filters {
+  margin-bottom: 2.5rem;
+}
+
+.video-thumbnail-wrap.has-vertical {
+  background: radial-gradient(circle at 50% 45%, rgba(163, 255, 18, 0.12), #0B0B0D 72%);
 }
 
 .local-videos-title {
